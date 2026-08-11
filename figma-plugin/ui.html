@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { margin: 0; padding: 20px; background: var(--figma-color-bg); color: var(--figma-color-text); font: 12px Inter, sans-serif; }
+      h1 { margin: 0 0 6px; font-size: 18px; }
+      p { color: var(--figma-color-text-secondary); line-height: 1.5; }
+      label { display: block; margin-top: 14px; font-weight: 600; }
+      input { width: 100%; height: 34px; margin-top: 6px; padding: 0 9px; border: 1px solid var(--figma-color-border); background: var(--figma-color-bg); color: var(--figma-color-text); box-sizing: border-box; }
+      .actions { display: flex; gap: 8px; margin-top: 18px; }
+      button { height: 34px; padding: 0 14px; border: 0; background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); font-weight: 600; }
+      button.secondary { background: var(--figma-color-bg-secondary); color: var(--figma-color-text); }
+      button:disabled { opacity: .45; }
+      #status { min-height: 44px; margin-top: 16px; padding: 10px; border-left: 2px solid var(--figma-color-border-brand); background: var(--figma-color-bg-secondary); }
+    </style>
+  </head>
+  <body>
+    <h1>Vorbis AI Sync</h1>
+    <p>Load the latest Product Spec, review the screen list, then apply editable managed frames.</p>
+    <label>Vorbis URL<input id="baseUrl" value="http://localhost:3000" /></label>
+    <label>Project ID<input id="projectId" placeholder="Project UUID" /></label>
+    <label>Access token<input id="token" type="password" placeholder="Bearer token" /></label>
+    <div class="actions">
+      <button id="load">Load changes</button>
+      <button id="apply" class="secondary" disabled>Apply</button>
+    </div>
+    <div id="status">No project loaded.</div>
+    <script>
+      const status = document.getElementById("status");
+      const apply = document.getElementById("apply");
+      document.getElementById("load").onclick = () => {
+        status.textContent = "Loading...";
+        parent.postMessage({ pluginMessage: {
+          type: "load",
+          baseUrl: document.getElementById("baseUrl").value,
+          projectId: document.getElementById("projectId").value,
+          token: document.getElementById("token").value,
+        } }, "*");
+      };
+      apply.onclick = () => parent.postMessage({ pluginMessage: { type: "apply" } }, "*");
+      onmessage = ({ data }) => {
+        const message = data.pluginMessage;
+        if (message.type === "preview") {
+          status.textContent = `Version ${message.version}: ${message.screenCount} screens — ${message.screenNames.join(", ")}`;
+          apply.disabled = false;
+        }
+        if (message.type === "applied") status.textContent = `Applied ${message.count} editable screens.`;
+        if (message.type === "error") status.textContent = `Error: ${message.message}`;
+      };
+    </script>
+  </body>
+</html>

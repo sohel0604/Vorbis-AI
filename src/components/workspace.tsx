@@ -54,7 +54,7 @@ export function Workspace() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       setSpec(result.spec);
-      setNotice(`Version ${result.spec.version} ready for review`);
+      setNotice(`Version ${result.spec.version} ready via ${result.provider ?? result.mode}`);
     } catch {
       setNotice("Could not update the specification");
     } finally {

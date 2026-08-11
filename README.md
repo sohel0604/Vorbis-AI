@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vorbis AI
 
-## Getting Started
+Vorbis AI turns product discovery conversations into a versioned Product Spec, live preview, API contract, editable Figma frames, and downloadable frontend handoff.
 
-First, run the development server:
+## Current capabilities
+
+- Next.js meeting workspace with live requirement input
+- FastAPI backend with JWT authentication and PostgreSQL/SQLite persistence
+- Projects, meetings, ordered transcripts, spec versions, approvals, and ZIP exports
+- OpenAI structured-output adapter with a no-key deterministic fallback
+- Recall.ai meeting bot and real-time transcript webhook adapter
+- Figma plugin sync and editable-frame development plugin
+- GitHub App repository creation and Vercel deployment adapters
+- Redis readiness, Alembic migrations, Docker images, Compose, and CI
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- App: http://localhost:3000
+- Backend API docs: http://localhost:8000/docs
+- Health: http://localhost:3000/api/health
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The Product Spec generator works without external keys. Add keys to `.env.local` as integrations are enabled.
 
-## Learn More
+For native development, credential setup, API sources, deployment, DNS, and scaling, read [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
-To learn more about Next.js, take a look at the following resources:
+## Validation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run check:all
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This runs Python tests/lint and the frontend lint, typecheck, and production build.

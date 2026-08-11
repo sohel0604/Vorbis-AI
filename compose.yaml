@@ -3,6 +3,23 @@ services:
     build: .
     ports:
       - "3000:3000"
+    environment:
+      BACKEND_URL: http://api:8000
+    env_file:
+      - path: .env.local
+        required: false
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://vorbis:vorbis@postgres:5432/vorbis
+      REDIS_URL: redis://redis:6379/0
     env_file:
       - path: .env.local
         required: false
@@ -10,7 +27,7 @@ services:
       postgres:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
 
   postgres:
     image: postgres:17-alpine
@@ -31,6 +48,11 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   postgres_data:

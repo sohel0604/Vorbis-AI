@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "backend:dev": "cd backend && \"$HOME/.local/bin/uv\" run uvicorn app.main:app --reload --port 8000",
+    "backend:test": "cd backend && \"$HOME/.local/bin/uv\" run pytest && \"$HOME/.local/bin/uv\" run ruff check app tests migrations",
+    "check:all": "npm run backend:test && npm run check"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",

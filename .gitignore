@@ -12,6 +12,12 @@
 
 # testing
 /coverage
+/backend/.venv/
+/backend/.pytest_cache/
+/backend/.ruff_cache/
+__pycache__/
+*.py[cod]
+*.db
 
 # next.js
 /.next/
